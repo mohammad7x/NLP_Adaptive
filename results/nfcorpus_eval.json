@@ -1,0 +1,1040 @@
+{
+  "splits": {
+    "train": 2590,
+    "dev": 324,
+    "test": 323
+  },
+  "label_distributions": {
+    "train": {
+      "bm25": 1653,
+      "light": 681,
+      "heavy": 256
+    },
+    "dev": {
+      "bm25": 204,
+      "light": 82,
+      "heavy": 38
+    },
+    "test": {
+      "bm25": 199,
+      "light": 91,
+      "heavy": 33
+    }
+  },
+  "tfidf_runs": [
+    {
+      "seed": 0,
+      "fit": {
+        "class_counts_before": {
+          "bm25": 1653,
+          "light": 681,
+          "heavy": 256
+        },
+        "class_counts_used": {
+          "bm25": 256,
+          "light": 256,
+          "heavy": 256
+        },
+        "train_accuracy": 0.9895833333333334
+      },
+      "dev_accuracy_vs_oracle": 0.4259,
+      "dev_adaptive": {
+        "ndcg@10": 0.3083,
+        "mrr@10": 0.5171,
+        "mean_latency_ms": 213.559,
+        "median_latency_ms": 49.647
+      },
+      "test_evaluation": {
+        "n_queries": 323,
+        "strategies": {
+          "bm25": {
+            "ndcg@10": 0.324,
+            "mrr@10": 0.523,
+            "mean_latency_ms": 0.09,
+            "median_latency_ms": 0.051
+          },
+          "light": {
+            "ndcg@10": 0.3534,
+            "mrr@10": 0.589,
+            "mean_latency_ms": 40.076,
+            "median_latency_ms": 50.773
+          },
+          "heavy": {
+            "ndcg@10": 0.3453,
+            "mrr@10": 0.5532,
+            "mean_latency_ms": 496.468,
+            "median_latency_ms": 654.389
+          },
+          "oracle": {
+            "ndcg@10": 0.3815,
+            "mrr@10": 0.6494,
+            "mean_latency_ms": 73.686,
+            "median_latency_ms": 0.18
+          },
+          "adaptive": {
+            "ndcg@10": 0.3486,
+            "mrr@10": 0.5601,
+            "mean_latency_ms": 185.606,
+            "median_latency_ms": 24.592
+          }
+        },
+        "oracle_distribution": {
+          "bm25": 199,
+          "light": 91,
+          "heavy": 33
+        },
+        "adaptive_distribution": {
+          "bm25": 157,
+          "light": 81,
+          "heavy": 85
+        },
+        "router_accuracy_vs_oracle": 0.4675,
+        "router_mean_overhead_ms": 0.201,
+        "router_median_overhead_ms": 0.19,
+        "significance_vs_adaptive_ndcg10": {
+          "bm25": {
+            "mean_diff": 0.02467,
+            "bootstrap_95ci": [
+              0.01365,
+              0.03624
+            ],
+            "bootstrap_p": 0.0,
+            "wilcoxon_p": 6e-05
+          },
+          "light": {
+            "mean_diff": -0.00477,
+            "bootstrap_95ci": [
+              -0.01273,
+              0.00322
+            ],
+            "bootstrap_p": 0.2524,
+            "wilcoxon_p": 0.24711
+          },
+          "heavy": {
+            "mean_diff": 0.00331,
+            "bootstrap_95ci": [
+              -0.00678,
+              0.01477
+            ],
+            "bootstrap_p": 0.545,
+            "wilcoxon_p": 0.66218
+          }
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "fit": {
+        "class_counts_before": {
+          "bm25": 1653,
+          "light": 681,
+          "heavy": 256
+        },
+        "class_counts_used": {
+          "bm25": 256,
+          "light": 256,
+          "heavy": 256
+        },
+        "train_accuracy": 0.9895833333333334
+      },
+      "dev_accuracy_vs_oracle": 0.4383,
+      "dev_adaptive": {
+        "ndcg@10": 0.3091,
+        "mrr@10": 0.5231,
+        "mean_latency_ms": 212.571,
+        "median_latency_ms": 48.617
+      },
+      "test_evaluation": {
+        "n_queries": 323,
+        "strategies": {
+          "bm25": {
+            "ndcg@10": 0.324,
+            "mrr@10": 0.523,
+            "mean_latency_ms": 0.09,
+            "median_latency_ms": 0.051
+          },
+          "light": {
+            "ndcg@10": 0.3534,
+            "mrr@10": 0.589,
+            "mean_latency_ms": 40.076,
+            "median_latency_ms": 50.773
+          },
+          "heavy": {
+            "ndcg@10": 0.3453,
+            "mrr@10": 0.5532,
+            "mean_latency_ms": 496.468,
+            "median_latency_ms": 654.389
+          },
+          "oracle": {
+            "ndcg@10": 0.3815,
+            "mrr@10": 0.6494,
+            "mean_latency_ms": 73.686,
+            "median_latency_ms": 0.18
+          },
+          "adaptive": {
+            "ndcg@10": 0.3464,
+            "mrr@10": 0.5571,
+            "mean_latency_ms": 187.231,
+            "median_latency_ms": 0.43
+          }
+        },
+        "oracle_distribution": {
+          "bm25": 199,
+          "light": 91,
+          "heavy": 33
+        },
+        "adaptive_distribution": {
+          "bm25": 166,
+          "light": 71,
+          "heavy": 86
+        },
+        "router_accuracy_vs_oracle": 0.4706,
+        "router_mean_overhead_ms": 0.209,
+        "router_median_overhead_ms": 0.203,
+        "significance_vs_adaptive_ndcg10": {
+          "bm25": {
+            "mean_diff": 0.02243,
+            "bootstrap_95ci": [
+              0.01179,
+              0.03334
+            ],
+            "bootstrap_p": 0.0,
+            "wilcoxon_p": 0.00013
+          },
+          "light": {
+            "mean_diff": -0.00701,
+            "bootstrap_95ci": [
+              -0.01526,
+              0.00098
+            ],
+            "bootstrap_p": 0.0862,
+            "wilcoxon_p": 0.13954
+          },
+          "heavy": {
+            "mean_diff": 0.00107,
+            "bootstrap_95ci": [
+              -0.00952,
+              0.01264
+            ],
+            "bootstrap_p": 0.858,
+            "wilcoxon_p": 0.94021
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "fit": {
+        "class_counts_before": {
+          "bm25": 1653,
+          "light": 681,
+          "heavy": 256
+        },
+        "class_counts_used": {
+          "bm25": 256,
+          "light": 256,
+          "heavy": 256
+        },
+        "train_accuracy": 0.9921875
+      },
+      "dev_accuracy_vs_oracle": 0.4568,
+      "dev_adaptive": {
+        "ndcg@10": 0.3089,
+        "mrr@10": 0.5225,
+        "mean_latency_ms": 176.606,
+        "median_latency_ms": 45.879
+      },
+      "test_evaluation": {
+        "n_queries": 323,
+        "strategies": {
+          "bm25": {
+            "ndcg@10": 0.324,
+            "mrr@10": 0.523,
+            "mean_latency_ms": 0.09,
+            "median_latency_ms": 0.051
+          },
+          "light": {
+            "ndcg@10": 0.3534,
+            "mrr@10": 0.589,
+            "mean_latency_ms": 40.076,
+            "median_latency_ms": 50.773
+          },
+          "heavy": {
+            "ndcg@10": 0.3453,
+            "mrr@10": 0.5532,
+            "mean_latency_ms": 496.468,
+            "median_latency_ms": 654.389
+          },
+          "oracle": {
+            "ndcg@10": 0.3815,
+            "mrr@10": 0.6494,
+            "mean_latency_ms": 73.686,
+            "median_latency_ms": 0.18
+          },
+          "adaptive": {
+            "ndcg@10": 0.3455,
+            "mrr@10": 0.5531,
+            "mean_latency_ms": 200.371,
+            "median_latency_ms": 49.511
+          }
+        },
+        "oracle_distribution": {
+          "bm25": 199,
+          "light": 91,
+          "heavy": 33
+        },
+        "adaptive_distribution": {
+          "bm25": 149,
+          "light": 82,
+          "heavy": 92
+        },
+        "router_accuracy_vs_oracle": 0.452,
+        "router_mean_overhead_ms": 0.203,
+        "router_median_overhead_ms": 0.196,
+        "significance_vs_adaptive_ndcg10": {
+          "bm25": {
+            "mean_diff": 0.0215,
+            "bootstrap_95ci": [
+              0.01052,
+              0.03289
+            ],
+            "bootstrap_p": 0.0,
+            "wilcoxon_p": 0.00093
+          },
+          "light": {
+            "mean_diff": -0.00794,
+            "bootstrap_95ci": [
+              -0.01622,
+              0.00029
+            ],
+            "bootstrap_p": 0.0564,
+            "wilcoxon_p": 0.05414
+          },
+          "heavy": {
+            "mean_diff": 0.00014,
+            "bootstrap_95ci": [
+              -0.00983,
+              0.01124
+            ],
+            "bootstrap_p": 0.995,
+            "wilcoxon_p": 0.87631
+          }
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "fit": {
+        "class_counts_before": {
+          "bm25": 1653,
+          "light": 681,
+          "heavy": 256
+        },
+        "class_counts_used": {
+          "bm25": 256,
+          "light": 256,
+          "heavy": 256
+        },
+        "train_accuracy": 0.9895833333333334
+      },
+      "dev_accuracy_vs_oracle": 0.4074,
+      "dev_adaptive": {
+        "ndcg@10": 0.3105,
+        "mrr@10": 0.5218,
+        "mean_latency_ms": 219.354,
+        "median_latency_ms": 49.989
+      },
+      "test_evaluation": {
+        "n_queries": 323,
+        "strategies": {
+          "bm25": {
+            "ndcg@10": 0.324,
+            "mrr@10": 0.523,
+            "mean_latency_ms": 0.09,
+            "median_latency_ms": 0.051
+          },
+          "light": {
+            "ndcg@10": 0.3534,
+            "mrr@10": 0.589,
+            "mean_latency_ms": 40.076,
+            "median_latency_ms": 50.773
+          },
+          "heavy": {
+            "ndcg@10": 0.3453,
+            "mrr@10": 0.5532,
+            "mean_latency_ms": 496.468,
+            "median_latency_ms": 654.389
+          },
+          "oracle": {
+            "ndcg@10": 0.3815,
+            "mrr@10": 0.6494,
+            "mean_latency_ms": 73.686,
+            "median_latency_ms": 0.18
+          },
+          "adaptive": {
+            "ndcg@10": 0.351,
+            "mrr@10": 0.5682,
+            "mean_latency_ms": 199.384,
+            "median_latency_ms": 49.493
+          }
+        },
+        "oracle_distribution": {
+          "bm25": 199,
+          "light": 91,
+          "heavy": 33
+        },
+        "adaptive_distribution": {
+          "bm25": 146,
+          "light": 86,
+          "heavy": 91
+        },
+        "router_accuracy_vs_oracle": 0.4768,
+        "router_mean_overhead_ms": 0.278,
+        "router_median_overhead_ms": 0.273,
+        "significance_vs_adaptive_ndcg10": {
+          "bm25": {
+            "mean_diff": 0.02701,
+            "bootstrap_95ci": [
+              0.01555,
+              0.03889
+            ],
+            "bootstrap_p": 0.0,
+            "wilcoxon_p": 2e-05
+          },
+          "light": {
+            "mean_diff": -0.00243,
+            "bootstrap_95ci": [
+              -0.01029,
+              0.00541
+            ],
+            "bootstrap_p": 0.5288,
+            "wilcoxon_p": 0.37324
+          },
+          "heavy": {
+            "mean_diff": 0.00565,
+            "bootstrap_95ci": [
+              -0.00422,
+              0.01664
+            ],
+            "bootstrap_p": 0.2694,
+            "wilcoxon_p": 0.48967
+          }
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "fit": {
+        "class_counts_before": {
+          "bm25": 1653,
+          "light": 681,
+          "heavy": 256
+        },
+        "class_counts_used": {
+          "bm25": 256,
+          "light": 256,
+          "heavy": 256
+        },
+        "train_accuracy": 0.9947916666666666
+      },
+      "dev_accuracy_vs_oracle": 0.4259,
+      "dev_adaptive": {
+        "ndcg@10": 0.3079,
+        "mrr@10": 0.5211,
+        "mean_latency_ms": 211.651,
+        "median_latency_ms": 48.832
+      },
+      "test_evaluation": {
+        "n_queries": 323,
+        "strategies": {
+          "bm25": {
+            "ndcg@10": 0.324,
+            "mrr@10": 0.523,
+            "mean_latency_ms": 0.09,
+            "median_latency_ms": 0.051
+          },
+          "light": {
+            "ndcg@10": 0.3534,
+            "mrr@10": 0.589,
+            "mean_latency_ms": 40.076,
+            "median_latency_ms": 50.773
+          },
+          "heavy": {
+            "ndcg@10": 0.3453,
+            "mrr@10": 0.5532,
+            "mean_latency_ms": 496.468,
+            "median_latency_ms": 654.389
+          },
+          "oracle": {
+            "ndcg@10": 0.3815,
+            "mrr@10": 0.6494,
+            "mean_latency_ms": 73.686,
+            "median_latency_ms": 0.18
+          },
+          "adaptive": {
+            "ndcg@10": 0.3463,
+            "mrr@10": 0.5612,
+            "mean_latency_ms": 190.09,
+            "median_latency_ms": 28.638
+          }
+        },
+        "oracle_distribution": {
+          "bm25": 199,
+          "light": 91,
+          "heavy": 33
+        },
+        "adaptive_distribution": {
+          "bm25": 156,
+          "light": 80,
+          "heavy": 87
+        },
+        "router_accuracy_vs_oracle": 0.4427,
+        "router_mean_overhead_ms": 0.26,
+        "router_median_overhead_ms": 0.254,
+        "significance_vs_adaptive_ndcg10": {
+          "bm25": {
+            "mean_diff": 0.02235,
+            "bootstrap_95ci": [
+              0.01203,
+              0.03324
+            ],
+            "bootstrap_p": 0.0,
+            "wilcoxon_p": 0.0002
+          },
+          "light": {
+            "mean_diff": -0.00709,
+            "bootstrap_95ci": [
+              -0.01508,
+              0.00078
+            ],
+            "bootstrap_p": 0.0756,
+            "wilcoxon_p": 0.08477
+          },
+          "heavy": {
+            "mean_diff": 0.00099,
+            "bootstrap_95ci": [
+              -0.00996,
+              0.01285
+            ],
+            "bootstrap_p": 0.8854,
+            "wilcoxon_p": 0.77385
+          }
+        }
+      }
+    }
+  ],
+  "tfidf_summary": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "selected_seed_by_dev": 2,
+    "test_adaptive_ndcg10_mean": 0.3476,
+    "test_adaptive_ndcg10_std": 0.0022,
+    "test_accuracy_mean": 0.4619,
+    "test_accuracy_std": 0.0141,
+    "selected_test_evaluation": {
+      "n_queries": 323,
+      "strategies": {
+        "bm25": {
+          "ndcg@10": 0.324,
+          "mrr@10": 0.523,
+          "mean_latency_ms": 0.09,
+          "median_latency_ms": 0.051
+        },
+        "light": {
+          "ndcg@10": 0.3534,
+          "mrr@10": 0.589,
+          "mean_latency_ms": 40.076,
+          "median_latency_ms": 50.773
+        },
+        "heavy": {
+          "ndcg@10": 0.3453,
+          "mrr@10": 0.5532,
+          "mean_latency_ms": 496.468,
+          "median_latency_ms": 654.389
+        },
+        "oracle": {
+          "ndcg@10": 0.3815,
+          "mrr@10": 0.6494,
+          "mean_latency_ms": 73.686,
+          "median_latency_ms": 0.18
+        },
+        "adaptive": {
+          "ndcg@10": 0.3455,
+          "mrr@10": 0.5531,
+          "mean_latency_ms": 200.371,
+          "median_latency_ms": 49.511
+        }
+      },
+      "oracle_distribution": {
+        "bm25": 199,
+        "light": 91,
+        "heavy": 33
+      },
+      "adaptive_distribution": {
+        "bm25": 149,
+        "light": 82,
+        "heavy": 92
+      },
+      "router_accuracy_vs_oracle": 0.452,
+      "router_mean_overhead_ms": 0.203,
+      "router_median_overhead_ms": 0.196,
+      "significance_vs_adaptive_ndcg10": {
+        "bm25": {
+          "mean_diff": 0.0215,
+          "bootstrap_95ci": [
+            0.01052,
+            0.03289
+          ],
+          "bootstrap_p": 0.0,
+          "wilcoxon_p": 0.00093
+        },
+        "light": {
+          "mean_diff": -0.00794,
+          "bootstrap_95ci": [
+            -0.01622,
+            0.00029
+          ],
+          "bootstrap_p": 0.0564,
+          "wilcoxon_p": 0.05414
+        },
+        "heavy": {
+          "mean_diff": 0.00014,
+          "bootstrap_95ci": [
+            -0.00983,
+            0.01124
+          ],
+          "bootstrap_p": 0.995,
+          "wilcoxon_p": 0.87631
+        }
+      }
+    }
+  },
+  "tfidf_saved_to": "C:\\Users\\Mohammad\\Desktop\\NLP_Assignment1\\NLP_Assignment_RAG_2026\\adaptive-rag-api\\adaptive-rag-api\\models\\tfidf_router.joblib",
+  "lambda_sweep_tfidf_seed0": {
+    "0.0": {
+      "train_label_dist": {
+        "bm25": 1539,
+        "light": 578,
+        "heavy": 473
+      },
+      "oracle": {
+        "ndcg@10": 0.3841,
+        "mrr@10": 0.6498,
+        "mean_latency_ms": 124.475,
+        "median_latency_ms": 0.197
+      },
+      "adaptive": {
+        "ndcg@10": 0.3504,
+        "mrr@10": 0.5711,
+        "mean_latency_ms": 198.563,
+        "median_latency_ms": 49.741
+      },
+      "adaptive_dist": {
+        "bm25": 135,
+        "light": 95,
+        "heavy": 93
+      },
+      "accuracy_vs_oracle": 0.4365
+    },
+    "0.05": {
+      "train_label_dist": {
+        "bm25": 1653,
+        "light": 681,
+        "heavy": 256
+      },
+      "oracle": {
+        "ndcg@10": 0.3815,
+        "mrr@10": 0.6494,
+        "mean_latency_ms": 73.686,
+        "median_latency_ms": 0.18
+      },
+      "adaptive": {
+        "ndcg@10": 0.3486,
+        "mrr@10": 0.5601,
+        "mean_latency_ms": 185.7,
+        "median_latency_ms": 24.638
+      },
+      "adaptive_dist": {
+        "bm25": 157,
+        "light": 81,
+        "heavy": 85
+      },
+      "accuracy_vs_oracle": 0.4675
+    },
+    "0.2": {
+      "train_label_dist": {
+        "bm25": 1823,
+        "light": 655,
+        "heavy": 112
+      },
+      "oracle": {
+        "ndcg@10": 0.3734,
+        "mrr@10": 0.643,
+        "mean_latency_ms": 29.134,
+        "median_latency_ms": 0.124
+      },
+      "adaptive": {
+        "ndcg@10": 0.3463,
+        "mrr@10": 0.5741,
+        "mean_latency_ms": 138.234,
+        "median_latency_ms": 0.438
+      },
+      "adaptive_dist": {
+        "bm25": 183,
+        "light": 80,
+        "heavy": 60
+      },
+      "accuracy_vs_oracle": 0.5697
+    }
+  },
+  "bert_runs": [
+    {
+      "seed": 0,
+      "epochs": 6,
+      "train_samples_downsampled": 768,
+      "train_seconds": 50.64,
+      "best_dev_accuracy": 0.537,
+      "test_evaluation": {
+        "n_queries": 323,
+        "strategies": {
+          "bm25": {
+            "ndcg@10": 0.324,
+            "mrr@10": 0.523,
+            "mean_latency_ms": 0.09,
+            "median_latency_ms": 0.051
+          },
+          "light": {
+            "ndcg@10": 0.3534,
+            "mrr@10": 0.589,
+            "mean_latency_ms": 40.076,
+            "median_latency_ms": 50.773
+          },
+          "heavy": {
+            "ndcg@10": 0.3453,
+            "mrr@10": 0.5532,
+            "mean_latency_ms": 496.468,
+            "median_latency_ms": 654.389
+          },
+          "oracle": {
+            "ndcg@10": 0.3815,
+            "mrr@10": 0.6494,
+            "mean_latency_ms": 73.686,
+            "median_latency_ms": 0.18
+          },
+          "adaptive": {
+            "ndcg@10": 0.3397,
+            "mrr@10": 0.547,
+            "mean_latency_ms": 59.481,
+            "median_latency_ms": 6.2
+          }
+        },
+        "oracle_distribution": {
+          "bm25": 199,
+          "light": 91,
+          "heavy": 33
+        },
+        "adaptive_distribution": {
+          "bm25": 245,
+          "light": 56,
+          "heavy": 22
+        },
+        "router_accuracy_vs_oracle": 0.5944,
+        "router_mean_overhead_ms": 6.495,
+        "router_median_overhead_ms": 6.503,
+        "significance_vs_adaptive_ndcg10": {
+          "bm25": {
+            "mean_diff": 0.0157,
+            "bootstrap_95ci": [
+              0.00769,
+              0.02424
+            ],
+            "bootstrap_p": 0.0,
+            "wilcoxon_p": 0.00039
+          },
+          "light": {
+            "mean_diff": -0.01374,
+            "bootstrap_95ci": [
+              -0.02344,
+              -0.0045
+            ],
+            "bootstrap_p": 0.0022,
+            "wilcoxon_p": 0.00719
+          },
+          "heavy": {
+            "mean_diff": -0.00566,
+            "bootstrap_95ci": [
+              -0.01674,
+              0.00524
+            ],
+            "bootstrap_p": 0.3022,
+            "wilcoxon_p": 0.47355
+          }
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "epochs": 6,
+      "train_samples_downsampled": 768,
+      "train_seconds": 40.38,
+      "best_dev_accuracy": 0.4784,
+      "test_evaluation": {
+        "n_queries": 323,
+        "strategies": {
+          "bm25": {
+            "ndcg@10": 0.324,
+            "mrr@10": 0.523,
+            "mean_latency_ms": 0.09,
+            "median_latency_ms": 0.051
+          },
+          "light": {
+            "ndcg@10": 0.3534,
+            "mrr@10": 0.589,
+            "mean_latency_ms": 40.076,
+            "median_latency_ms": 50.773
+          },
+          "heavy": {
+            "ndcg@10": 0.3453,
+            "mrr@10": 0.5532,
+            "mean_latency_ms": 496.468,
+            "median_latency_ms": 654.389
+          },
+          "oracle": {
+            "ndcg@10": 0.3815,
+            "mrr@10": 0.6494,
+            "mean_latency_ms": 73.686,
+            "median_latency_ms": 0.18
+          },
+          "adaptive": {
+            "ndcg@10": 0.3445,
+            "mrr@10": 0.5689,
+            "mean_latency_ms": 128.629,
+            "median_latency_ms": 53.51
+          }
+        },
+        "oracle_distribution": {
+          "bm25": 199,
+          "light": 91,
+          "heavy": 33
+        },
+        "adaptive_distribution": {
+          "bm25": 146,
+          "light": 110,
+          "heavy": 67
+        },
+        "router_accuracy_vs_oracle": 0.4892,
+        "router_mean_overhead_ms": 6.122,
+        "router_median_overhead_ms": 5.971,
+        "significance_vs_adaptive_ndcg10": {
+          "bm25": {
+            "mean_diff": 0.02051,
+            "bootstrap_95ci": [
+              0.01002,
+              0.03163
+            ],
+            "bootstrap_p": 0.0,
+            "wilcoxon_p": 0.0008
+          },
+          "light": {
+            "mean_diff": -0.00892,
+            "bootstrap_95ci": [
+              -0.01666,
+              -0.00183
+            ],
+            "bootstrap_p": 0.0138,
+            "wilcoxon_p": 0.02964
+          },
+          "heavy": {
+            "mean_diff": -0.00084,
+            "bootstrap_95ci": [
+              -0.01179,
+              0.01113
+            ],
+            "bootstrap_p": 0.8642,
+            "wilcoxon_p": 0.71662
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "epochs": 6,
+      "train_samples_downsampled": 768,
+      "train_seconds": 41.01,
+      "best_dev_accuracy": 0.5,
+      "test_evaluation": {
+        "n_queries": 323,
+        "strategies": {
+          "bm25": {
+            "ndcg@10": 0.324,
+            "mrr@10": 0.523,
+            "mean_latency_ms": 0.09,
+            "median_latency_ms": 0.051
+          },
+          "light": {
+            "ndcg@10": 0.3534,
+            "mrr@10": 0.589,
+            "mean_latency_ms": 40.076,
+            "median_latency_ms": 50.773
+          },
+          "heavy": {
+            "ndcg@10": 0.3453,
+            "mrr@10": 0.5532,
+            "mean_latency_ms": 496.468,
+            "median_latency_ms": 654.389
+          },
+          "oracle": {
+            "ndcg@10": 0.3815,
+            "mrr@10": 0.6494,
+            "mean_latency_ms": 73.686,
+            "median_latency_ms": 0.18
+          },
+          "adaptive": {
+            "ndcg@10": 0.3458,
+            "mrr@10": 0.5604,
+            "mean_latency_ms": 178.634,
+            "median_latency_ms": 7.86
+          }
+        },
+        "oracle_distribution": {
+          "bm25": 199,
+          "light": 91,
+          "heavy": 33
+        },
+        "adaptive_distribution": {
+          "bm25": 182,
+          "light": 63,
+          "heavy": 78
+        },
+        "router_accuracy_vs_oracle": 0.5139,
+        "router_mean_overhead_ms": 7.015,
+        "router_median_overhead_ms": 6.926,
+        "significance_vs_adaptive_ndcg10": {
+          "bm25": {
+            "mean_diff": 0.02189,
+            "bootstrap_95ci": [
+              0.01254,
+              0.03144
+            ],
+            "bootstrap_p": 0.0,
+            "wilcoxon_p": 1e-05
+          },
+          "light": {
+            "mean_diff": -0.00755,
+            "bootstrap_95ci": [
+              -0.01694,
+              0.00133
+            ],
+            "bootstrap_p": 0.0986,
+            "wilcoxon_p": 0.13932
+          },
+          "heavy": {
+            "mean_diff": 0.00053,
+            "bootstrap_95ci": [
+              -0.00991,
+              0.0106
+            ],
+            "bootstrap_p": 0.9136,
+            "wilcoxon_p": 0.62819
+          }
+        }
+      }
+    }
+  ],
+  "bert_summary": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 6,
+    "selected_seed_by_dev": 0,
+    "test_adaptive_ndcg10_mean": 0.3433,
+    "test_adaptive_ndcg10_std": 0.0032,
+    "test_accuracy_mean": 0.5325,
+    "test_accuracy_std": 0.055,
+    "selected_test_evaluation": {
+      "n_queries": 323,
+      "strategies": {
+        "bm25": {
+          "ndcg@10": 0.324,
+          "mrr@10": 0.523,
+          "mean_latency_ms": 0.09,
+          "median_latency_ms": 0.051
+        },
+        "light": {
+          "ndcg@10": 0.3534,
+          "mrr@10": 0.589,
+          "mean_latency_ms": 40.076,
+          "median_latency_ms": 50.773
+        },
+        "heavy": {
+          "ndcg@10": 0.3453,
+          "mrr@10": 0.5532,
+          "mean_latency_ms": 496.468,
+          "median_latency_ms": 654.389
+        },
+        "oracle": {
+          "ndcg@10": 0.3815,
+          "mrr@10": 0.6494,
+          "mean_latency_ms": 73.686,
+          "median_latency_ms": 0.18
+        },
+        "adaptive": {
+          "ndcg@10": 0.3397,
+          "mrr@10": 0.547,
+          "mean_latency_ms": 59.481,
+          "median_latency_ms": 6.2
+        }
+      },
+      "oracle_distribution": {
+        "bm25": 199,
+        "light": 91,
+        "heavy": 33
+      },
+      "adaptive_distribution": {
+        "bm25": 245,
+        "light": 56,
+        "heavy": 22
+      },
+      "router_accuracy_vs_oracle": 0.5944,
+      "router_mean_overhead_ms": 6.495,
+      "router_median_overhead_ms": 6.503,
+      "significance_vs_adaptive_ndcg10": {
+        "bm25": {
+          "mean_diff": 0.0157,
+          "bootstrap_95ci": [
+            0.00769,
+            0.02424
+          ],
+          "bootstrap_p": 0.0,
+          "wilcoxon_p": 0.00039
+        },
+        "light": {
+          "mean_diff": -0.01374,
+          "bootstrap_95ci": [
+            -0.02344,
+            -0.0045
+          ],
+          "bootstrap_p": 0.0022,
+          "wilcoxon_p": 0.00719
+        },
+        "heavy": {
+          "mean_diff": -0.00566,
+          "bootstrap_95ci": [
+            -0.01674,
+            0.00524
+          ],
+          "bootstrap_p": 0.3022,
+          "wilcoxon_p": 0.47355
+        }
+      }
+    }
+  },
+  "bert_saved_to": "C:\\Users\\Mohammad\\Desktop\\NLP_Assignment1\\NLP_Assignment_RAG_2026\\adaptive-rag-api\\adaptive-rag-api\\models\\bert_router"
+}

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Adaptive Re-Ranking Interactive Telemetry Workbench — ICTIR '26 (arXiv:2606.25249) on BEIR NFCorpus" />
+  <title>آزمایشگاه بازرتبه‌بندی تطبیقی | Adaptive Re-Ranking</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Crect x='6' y='17' width='5' height='9' rx='2' fill='%230f766e'/%3E%3Crect x='13.5' y='11' width='5' height='15' rx='2' fill='%231d4ed8'/%3E%3Crect x='21' y='6' width='5' height='20' rx='2' fill='%23d97706'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">پرش به محتوای اصلی</a>
+
+  <header class="topbar">
+    <div class="topbar-shell">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="bar-bm25"></span>
+          <span class="bar-light"></span>
+          <span class="bar-heavy"></span>
+        </div>
+        <div class="brand-copy">
+          <h1>آزمایشگاه بازرتبه‌بندی تطبیقی</h1>
+          <p class="subtitle">
+            <span dir="ltr">Adaptive Re-Ranking · ICTIR ’26 · arXiv:2606.25249</span>
+          </p>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="بخش‌های سامانه">
+        <button class="tab active" data-tab="dashboard" role="tab" aria-selected="true">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>داشبورد نتایج</span>
+        </button>
+        <button class="tab" data-tab="playground" role="tab" aria-selected="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>شبیه‌ساز زنده</span>
+        </button>
+        <button class="tab" data-tab="explorer" role="tab" aria-selected="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>کاوشگر برچسب‌ها</span>
+        </button>
+        <button class="tab" data-tab="rerun" role="tab" aria-selected="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>بازآزمایی کنترل‌شده</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="status-strip" id="status-strip">
+          <span class="badge badge-saved" id="artifact-badge"><span class="status-dot"></span>در حال بارگذاری...</span>
+          <span class="badge badge-neutral" id="runtime-badge">وضعیت سرویس...</span>
+        </div>
+        <a class="api-pill" href="/docs" target="_blank" rel="noopener" title="مستندات تعاملی FastAPI Swagger">
+          <span dir="ltr">API /docs</span>
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- TAB 1: Saved-first Dashboard -->
+    <section id="tab-dashboard" class="tab-panel active" role="tabpanel">
+      <div class="hero-strip">
+        <div class="hero-main">
+          <div class="hero-eyebrow">
+            <span class="badge badge-saved"><span class="status-dot"></span>Saved Artifact · NFCorpus Official Split</span>
+            <span class="hero-meta mono" id="dashboard-meta" dir="ltr">results/nfcorpus_eval.json</span>
+          </div>
+          <h2>مسیریابی هزینه-آگاه میان سه خط لوله بازیابی</h2>
+          <p class="hero-desc">
+            به‌جای اجرای مدل سنگین Cross-Encoder برای همه‌ی پرس‌وجوها، یک روتر سبک تنها از روی متن پرس‌وجو تصمیم می‌گیرد کدام مسیر (<span class="mono" dir="ltr">BM25</span>، <span class="mono" dir="ltr">Light</span> یا <span class="mono" dir="ltr">Heavy</span>) بهترین موازنه کیفیت و تأخیر را دارد.
+          </p>
+        </div>
+
+        <div class="pipeline-schematic" aria-label="معماری خط لوله بازرتبه‌بندی تطبیقی">
+          <div class="schematic-title">جریان پردازش هر پرس‌وجو (Per-Query Routing)</div>
+          <div class="schematic-flow" dir="ltr">
+            <div class="flow-node">
+              <span class="flow-kicker">Input</span>
+              <strong>Query</strong>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node node-bm25">
+              <span class="flow-kicker">Top-50</span>
+              <strong>BM25</strong>
+              <small>0.09 ms</small>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node node-router">
+              <span class="flow-kicker">3-Class</span>
+              <strong>Router</strong>
+              <small>6.5 ms</small>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-branches">
+              <span class="branch b-bm25">0 · BM25 Only</span>
+              <span class="branch b-light">1 · MiniLM-L6</span>
+              <span class="branch b-heavy">2 · BGE-v2-m3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi skeleton-card"><div class="sk sk-sm"></div><div class="sk sk-lg"></div><div class="sk sk-md"></div></div>
+        <div class="kpi skeleton-card"><div class="sk sk-sm"></div><div class="sk sk-lg"></div><div class="sk sk-md"></div></div>
+        <div class="kpi skeleton-card"><div class="sk sk-sm"></div><div class="sk sk-lg"></div><div class="sk sk-md"></div></div>
+        <div class="kpi skeleton-card"><div class="sk sk-sm"></div><div class="sk sk-lg"></div><div class="sk sk-md"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>جدول اصلی ارزیابی روی مجموعه آزمون (<span class="mono" dir="ltr">n = 323</span>)</h3>
+            <p class="card-sub">مقایسه کیفیت بازیابی، تأخیر واقعی روی GPU و توزیع مسیرهای انتخاب‌شده</p>
+          </div>
+          <div class="segmented" id="router-toggle" role="group" aria-label="انتخاب مدل روتر">
+            <button type="button" data-router="bert" class="active">Adaptive BERT</button>
+            <button type="button" data-router="tfidf">Adaptive TF-IDF</button>
+            <button type="button" data-router="both">هر دو</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="strategy-table">
+            <thead>
+              <tr>
+                <th>استراتژی</th>
+                <th><span dir="ltr">nDCG@10</span></th>
+                <th><span dir="ltr">MRR@10</span></th>
+                <th>میانگین تأخیر (<span dir="ltr">ms</span>)</th>
+                <th>میانه تأخیر (<span dir="ltr">ms</span>)</th>
+                <th>سرعت میانه نسبت به Heavy</th>
+                <th>توزیع مسیر (<span dir="ltr">bm25 / light / heavy</span>)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="footnote" id="multiseed-note"></p>
+      </div>
+
+      <div class="chart-grid">
+        <div class="card chart-card">
+          <div class="card-head tight">
+            <div>
+              <h3>کیفیت بازیابی (<span dir="ltr">nDCG@10</span> و <span dir="ltr">MRR@10</span>)</h3>
+              <p class="card-sub">ستون پررنگ: nDCG@10 · ستون کمرنگ: MRR@10</p>
+            </div>
+          </div>
+          <div id="chart-quality" class="svg-chart"></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-head tight">
+            <div>
+              <h3>تأخیر میانه و میانگین (مقیاس لگاریتمی، <span dir="ltr">ms</span>)</h3>
+              <p class="card-sub">ستون پررنگ: میانه (Median) · ستون کمرنگ: میانگین (Mean)</p>
+            </div>
+          </div>
+          <div id="chart-latency" class="svg-chart"></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-head tight">
+            <div>
+              <h3>توزیع انتخاب مسیر در برابر سقف آرمانی (Oracle)</h3>
+              <p class="card-sub">درصد پرس‌وجوهایی که به هر کلاس ارسال شده‌اند</p>
+            </div>
+          </div>
+          <div id="chart-routes" class="svg-chart"></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-head tight">
+            <div>
+              <h3>موازنه کیفیت–تأخیر (Pareto Frontier)</h3>
+              <p class="card-sub">بالا-چپ بهینه‌ترین ناحیه است (کیفیت بالا + تأخیر کم)</p>
+            </div>
+          </div>
+          <div id="chart-pareto" class="svg-chart"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head tight">
+            <div>
+              <h3>آزمون‌های معناداری جفت‌شده (<span dir="ltr">nDCG@10</span>)</h3>
+              <p class="card-sub">۱۰٬۰۰۰ نمونه‌گیری Bootstrap و آزمون Wilcoxon signed-rank</p>
+            </div>
+          </div>
+          <div id="significance-panel"></div>
+        </div>
+        <div class="card">
+          <div class="card-head tight">
+            <div>
+              <h3>حساسیت به وزن هزینه (<span dir="ltr">λ</span>) — TF-IDF seed 0</h3>
+              <p class="card-sub">اثر افزایش جریمه زمان بر تعداد برچسب‌های Heavy و میانه تأخیر</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact" id="lambda-table">
+              <thead>
+                <tr>
+                  <th><span dir="ltr">λ</span></th>
+                  <th>توزیع برچسب آموزش</th>
+                  <th>Oracle nDCG</th>
+                  <th>Adaptive nDCG</th>
+                  <th>میانه تأخیر (<span dir="ltr">ms</span>)</th>
+                  <th>دقت</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Live Playground & Waterfall Trace -->
+    <section id="tab-playground" class="tab-panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>شبیه‌ساز زنده و ردیابی مرحله‌به‌مرحله پایپ‌لاین</h2>
+          <p class="muted">اجرای واقعی <code dir="ltr">POST /api/ui/trace</code> متصل به <code dir="ltr">/search</code>، <code dir="ltr">/route</code> و <code dir="ltr">/ask</code> با اندازه‌گیری زمان هر مرحله.</p>
+        </div>
+        <span class="badge badge-live" id="trace-badge"><span class="status-dot"></span>Live Run</span>
+      </div>
+
+      <div class="card">
+        <form id="trace-form" class="trace-form">
+          <div class="field grow">
+            <label for="query-input">پرس‌وجو (متن انگلیسی روی پیکره NFCorpus)</label>
+            <input id="query-input" type="text" dir="ltr" placeholder="e.g. does vitamin d reduce cancer risk" value="does vitamin d reduce cancer risk" required />
+          </div>
+          <div class="field">
+            <label for="strategy-select">استراتژی</label>
+            <select id="strategy-select">
+              <option value="auto">auto (تصمیم هوشمند روتر)</option>
+              <option value="bm25">bm25 (فقط بازیابی اولیه)</option>
+              <option value="light">light (MiniLM-L6)</option>
+              <option value="heavy">heavy (BGE-v2-m3)</option>
+            </select>
+          </div>
+          <div class="field field-sm">
+            <label for="topk-input">تعداد نتایج (top-k)</label>
+            <input id="topk-input" type="number" min="1" max="20" value="5" dir="ltr" />
+          </div>
+          <div class="field check-field">
+            <label><input id="answer-check" type="checkbox" checked /> تولید پاسخ مستند</label>
+          </div>
+          <button type="submit" class="btn btn-primary" id="run-trace-btn">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>اجرا و ردیابی</span>
+          </button>
+        </form>
+
+        <div class="sample-chips">
+          <span class="muted small">نمونه‌های کلیدی NFCorpus برای تست سریع:</span>
+          <button type="button" class="chip chip-zero" data-q="eggnog"><span class="dot"></span>PLAIN-1098: eggnog (صفر کاندیدا)</button>
+          <button type="button" class="chip chip-heavy" data-q="DHA"><span class="dot"></span>PLAIN-1018: DHA (Heavy)</button>
+          <button type="button" class="chip chip-light" data-q="Stopping Heart Disease in Childhood"><span class="dot"></span>PLAIN-102: Heart Disease (Light)</button>
+          <button type="button" class="chip chip-bm25" data-q="domoic acid"><span class="dot"></span>PLAIN-1039: domoic acid (BM25)</button>
+        </div>
+      </div>
+
+      <div id="trace-empty" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        </div>
+        <h3>آماده ردیابی زنده</h3>
+        <p class="muted">یک پرس‌وجو وارد کنید یا روی یکی از نمونه‌های آماده بالا کلیک کنید تا زمان‌بندی آبشاری، احتمال کلاس‌های روتر و اسناد بازیابی‌شده نمایش داده شود.</p>
+      </div>
+
+      <div id="trace-error" class="alert alert-error hidden" role="alert"></div>
+      <div id="trace-output" class="hidden">
+        <div id="zero-cand-banner" class="alert alert-warn hidden"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>نمودار آبشاری زمان‌بندی (<span dir="ltr">Latency Waterfall</span>)</h3>
+              <p class="card-sub">تفکیک دقیق زمان سپری‌شده در هر مرحله از خط لوله</p>
+            </div>
+            <div id="trace-header-pills" class="pill-row"></div>
+          </div>
+          <div id="waterfall"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head tight">
+              <h3>احتمال کلاس‌های روتر و تنظیمات بازرتبه‌بند</h3>
+            </div>
+            <div id="trace-routing"></div>
+            <div id="trace-reranker" class="meta-grid"></div>
+          </div>
+          <div class="card">
+            <div class="card-head tight">
+              <h3>مقایسه با برچسب ذخیره‌شده (در صورت تطابق)</h3>
+            </div>
+            <div id="trace-saved-match"></div>
+          </div>
+        </div>
+
+        <div class="card" id="answer-card">
+          <div class="card-head">
+            <h3>پاسخ مستند به منابع (<span dir="ltr">/ask</span>)</h3>
+            <span class="badge badge-neutral" id="gen-badge"></span>
+          </div>
+          <p class="answer-box" id="trace-answer"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head tight">
+            <h3>نتایج نهایی بازیابی (<span dir="ltr">Top-K Hits</span>)</h3>
+          </div>
+          <div id="trace-hits"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Label Explorer -->
+    <section id="tab-explorer" class="tab-panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>کاوشگر برچسب‌های واقعی NFCorpus</h2>
+          <p class="muted">بررسی سودمندی (<span dir="ltr">utility</span>)، متریک‌ها و کوئری‌های بدون کاندیدا در <code dir="ltr">results/nfcorpus_full/labels_*.csv</code>.</p>
+        </div>
+        <span class="badge badge-saved"><span class="status-dot"></span>Saved Artifact</span>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <div class="field">
+            <label for="exp-split">مجموعه (Split)</label>
+            <select id="exp-split">
+              <option value="test">test (323)</option>
+              <option value="dev">dev (324)</option>
+              <option value="train">train (2,590)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="exp-filter">فیلتر برچسب</label>
+            <select id="exp-filter">
+              <option value="all">همه کوئری‌ها</option>
+              <option value="zero_cand">فقط صفر کاندیدا</option>
+              <option value="bm25">بهترین: BM25</option>
+              <option value="light">بهترین: Light</option>
+              <option value="heavy">بهترین: Heavy</option>
+            </select>
+          </div>
+          <div class="field grow">
+            <label for="exp-search">جستجو در شناسه یا متن پرس‌وجو</label>
+            <input id="exp-search" type="search" placeholder="مثال: PLAIN-1098 یا vitamin..." />
+          </div>
+          <div class="field field-btn">
+            <button type="button" class="btn btn-secondary" id="exp-apply">اعمال فیلتر</button>
+          </div>
+        </div>
+
+        <div class="explorer-meta">
+          <span class="muted small" id="exp-count"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table compact" id="exp-table">
+            <thead>
+              <tr>
+                <th><span dir="ltr">qid</span></th>
+                <th>کوئری</th>
+                <th>برچسب بهینه</th>
+                <th><span dir="ltr">utility</span></th>
+                <th><span dir="ltr">nDCG</span> (B / L / H)</th>
+                <th>تأخیر <span dir="ltr">ms</span> (B / L / H)</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <button type="button" class="btn btn-secondary" id="exp-prev">صفحه قبلی</button>
+          <span id="exp-page" class="muted small mono"></span>
+          <button type="button" class="btn btn-secondary" id="exp-next">صفحه بعدی</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Guarded Re-run -->
+    <section id="tab-rerun" class="tab-panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>بازآزمایی کنترل‌شده بدون بازنویسی فایل پایه</h2>
+          <p class="muted">خروجی جدید فقط با برچسب زمانی در <code dir="ltr">results/ui_runs/run_*.json</code> ذخیره می‌شود و <code dir="ltr">results/nfcorpus_eval.json</code> دست‌نخورده می‌ماند.</p>
+        </div>
+        <span class="badge badge-live"><span class="status-dot"></span>Guarded Live Run</span>
+      </div>
+
+      <div class="card">
+        <form id="rerun-form" class="rerun-grid">
+          <div class="field">
+            <label for="rr-split">بخش (split)</label>
+            <select id="rr-split">
+              <option value="test">test (323)</option>
+              <option value="dev">dev (324)</option>
+              <option value="train">train (2,590)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rr-limit">حداکثر تعداد کوئری (اختیاری)</label>
+            <input id="rr-limit" type="number" min="5" max="2590" value="50" dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="rr-lambda">وزن هزینه (<span dir="ltr">λ</span>)</label>
+            <input id="rr-lambda" type="number" min="0" max="1" step="0.01" value="0.05" dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="rr-conf">آستانه اطمینان (<span dir="ltr">min_confidence</span>)</label>
+            <input id="rr-conf" type="number" min="0" max="1" step="0.05" value="0" dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="rr-label">نام یادداشت</label>
+            <input id="rr-label" type="text" placeholder="مثال: quick-check" />
+          </div>
+          <div class="field check-field span-all confirm-box">
+            <label><input id="rr-confirm" type="checkbox" /> تأیید می‌کنم این بازآزمایی به‌عنوان یک اجرای جدید در <code dir="ltr">results/ui_runs/</code> ذخیره شود.</label>
+          </div>
+          <div class="span-all">
+            <button type="submit" class="btn btn-primary" id="rr-submit">اجرای بازآزمایی</button>
+          </div>
+        </form>
+        <div id="rr-status" class="alert hidden" role="status"></div>
+        <pre id="rr-output" class="code-out hidden" dir="ltr"></pre>
+      </div>
+
+      <div class="card">
+        <div class="card-head tight">
+          <h3>تاریخچه اجراهای رابط کاربری (<span dir="ltr">results/ui_runs/</span>)</h3>
+        </div>
+        <div id="ui-runs-list" class="muted small">هنوز اجرای جدیدی ثبت نشده است.</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="chart-tooltip" class="chart-tooltip hidden" role="tooltip" dir="ltr"></div>
+
+  <footer class="footer">
+    <span>پروژه پایانی درس پردازش زبان طبیعی (NLP) · پیاده‌سازی مستقل Adaptive Re-Ranking بر اساس <span dir="ltr">arXiv:2606.25249</span></span>
+    <span class="mono" dir="ltr">FastAPI · Saved-First Telemetry Workbench</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

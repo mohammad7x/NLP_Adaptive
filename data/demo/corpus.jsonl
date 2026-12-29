@@ -1,0 +1,32 @@
+{"_id": "bm25-1", "title": "Okapi BM25", "text": "BM25 is a ranking function that scores documents by term frequency, inverse document frequency and document length normalisation. Its parameters k1 and b control term frequency saturation and length normalisation."}
+{"_id": "bm25-2", "title": "Inverted index", "text": "An inverted index maps every term to the list of documents that contain it, which lets lexical search engines answer queries without scanning the whole collection."}
+{"_id": "bm25-3", "title": "TF-IDF weighting", "text": "TF-IDF weights a term by how often it appears in a document and downweights terms that appear in many documents, so rare words carry more signal."}
+{"_id": "bm25-4", "title": "Stemming and stopwords", "text": "Stemming reduces words such as running and runs to a common root, and stopword removal drops very frequent function words before indexing text."}
+{"_id": "dense-1", "title": "Dense retrieval", "text": "Dense retrieval encodes queries and passages into vectors with a neural bi-encoder and finds the nearest passages by cosine similarity, which captures meaning beyond exact word overlap."}
+{"_id": "dense-2", "title": "Approximate nearest neighbour search", "text": "Approximate nearest neighbour indexes such as HNSW and IVF make vector search fast on millions of embeddings by trading a little recall for speed."}
+{"_id": "dense-3", "title": "Sentence embeddings", "text": "Sentence embedding models are trained with contrastive learning so that paraphrases land close together in vector space."}
+{"_id": "dense-4", "title": "Hybrid retrieval", "text": "Hybrid retrieval fuses lexical scores from BM25 with dense similarity scores, for example with reciprocal rank fusion, to combine exact matching with semantic matching."}
+{"_id": "rerank-1", "title": "Cross-encoder reranking", "text": "A cross-encoder reads the query and a candidate passage together in one transformer pass and outputs a relevance score, which is more accurate but much slower than a bi-encoder."}
+{"_id": "rerank-2", "title": "Retrieve then rerank", "text": "Retrieve-then-rerank pipelines first fetch a few dozen candidates with a cheap retriever such as BM25 and then reorder them with an expensive neural reranker."}
+{"_id": "rerank-3", "title": "Reranker latency", "text": "Running a large reranker on every query adds hundreds of milliseconds of latency, so systems look for ways to skip reranking when it does not help."}
+{"_id": "rerank-4", "title": "Query routing", "text": "Adaptive routing predicts for each query whether no reranker, a light reranker or a heavy reranker gives the best trade-off between ranking quality and latency."}
+{"_id": "chunk-1", "title": "Document chunking", "text": "Chunking splits long documents into passages of a few hundred tokens so that retrieval returns focused context instead of entire files."}
+{"_id": "chunk-2", "title": "Overlapping windows", "text": "Overlapping chunk windows prevent a sentence that straddles a boundary from losing the context that makes it understandable."}
+{"_id": "chunk-3", "title": "Semantic chunking", "text": "Semantic chunking places boundaries where the topic changes, using embedding similarity between neighbouring sentences."}
+{"_id": "chunk-4", "title": "Chunk size trade-off", "text": "Small chunks improve precision but lose context, while large chunks keep context but dilute the relevant sentence and use more of the prompt budget."}
+{"_id": "ground-1", "title": "Hallucination", "text": "Hallucination is when a language model states fluent but unsupported or false information, a common failure when it answers without evidence."}
+{"_id": "ground-2", "title": "Grounded generation", "text": "Grounded generation instructs the model to answer only from retrieved passages and to cite them, so users can verify every claim."}
+{"_id": "ground-3", "title": "Citations", "text": "Attaching citations to generated answers lets readers check the source passage and helps detect unsupported statements."}
+{"_id": "ground-4", "title": "Abstention", "text": "A trustworthy RAG system should say it does not know when the retrieved context does not contain the answer instead of guessing."}
+{"_id": "tok-1", "title": "Subword tokenization", "text": "Subword tokenizers such as byte pair encoding split rare words into smaller pieces so the vocabulary stays small while any word can be represented."}
+{"_id": "tok-2", "title": "WordPiece", "text": "WordPiece builds its vocabulary by merging symbol pairs that maximise the likelihood of the training data and is used by BERT."}
+{"_id": "tok-3", "title": "Context window", "text": "The context window is the maximum number of tokens a language model can read at once, which limits how many retrieved passages fit in a prompt."}
+{"_id": "tok-4", "title": "Out-of-vocabulary words", "text": "Word-level vocabularies map unseen words to an unknown token, an issue that subword and byte-level tokenization largely removes."}
+{"_id": "trf-1", "title": "Self-attention", "text": "Self-attention lets every token weigh every other token in the sequence when building its representation, using queries, keys and values."}
+{"_id": "trf-2", "title": "BERT", "text": "BERT is a bidirectional transformer encoder pretrained with masked language modelling and fine-tuned for classification, tagging and ranking tasks."}
+{"_id": "trf-3", "title": "Fine-tuning", "text": "Fine-tuning adapts a pretrained language model to a downstream task by continuing training on a smaller labelled dataset with a low learning rate."}
+{"_id": "trf-4", "title": "Positional encoding", "text": "Transformers add positional encodings to token embeddings because attention alone has no notion of word order."}
+{"_id": "eval-1", "title": "nDCG", "text": "Normalised discounted cumulative gain rewards placing highly relevant documents near the top of a ranking by discounting gains logarithmically with rank."}
+{"_id": "eval-2", "title": "Mean reciprocal rank", "text": "Mean reciprocal rank averages the inverse rank of the first relevant result across queries and focuses on how quickly a user finds one good answer."}
+{"_id": "eval-3", "title": "Recall at k", "text": "Recall at k measures the fraction of all relevant documents that appear among the top k retrieved results."}
+{"_id": "eval-4", "title": "BEIR benchmark", "text": "BEIR is a heterogeneous benchmark for zero-shot information retrieval that covers datasets such as NFCorpus, FiQA, SciFact and ArguAna."}

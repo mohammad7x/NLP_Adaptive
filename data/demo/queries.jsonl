@@ -1,0 +1,24 @@
+{"_id": "q01", "text": "okapi bm25 term frequency saturation parameters"}
+{"_id": "q02", "text": "how does an inverted index speed up search"}
+{"_id": "q03", "text": "downweight common words by document frequency"}
+{"_id": "q04", "text": "find results by meaning instead of exact words"}
+{"_id": "q05", "text": "fast vector search over millions of embeddings"}
+{"_id": "q06", "text": "combine keyword scores with embedding scores"}
+{"_id": "q07", "text": "model that reads query and passage together"}
+{"_id": "q08", "text": "two stage pipeline cheap retriever then neural reorder"}
+{"_id": "q09", "text": "why is reranking every query slow"}
+{"_id": "q10", "text": "choose reranker per query to save latency"}
+{"_id": "q11", "text": "split long documents into passages"}
+{"_id": "q12", "text": "overlap between neighbouring chunks"}
+{"_id": "q13", "text": "chunk boundaries where topic changes"}
+{"_id": "q14", "text": "language model makes up false facts"}
+{"_id": "q15", "text": "answer only from retrieved passages and cite them"}
+{"_id": "q16", "text": "system should say I do not know"}
+{"_id": "q17", "text": "byte pair encoding rare words"}
+{"_id": "q18", "text": "how many tokens can a model read at once"}
+{"_id": "q19", "text": "bert vocabulary merge symbol pairs"}
+{"_id": "q20", "text": "tokens weigh each other queries keys values"}
+{"_id": "q21", "text": "bidirectional encoder masked language modelling"}
+{"_id": "q22", "text": "ranking metric discounting by position"}
+{"_id": "q23", "text": "rank of the first relevant result averaged over queries"}
+{"_id": "q24", "text": "zero-shot retrieval benchmark nfcorpus scifact"}

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>گزارش نهایی پروژه NLP — Adaptive Re-Ranking (BEIR NFCorpus)</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --soft: #f8fafc;
+      --accent: #1d4ed8;
+      --bm25: #0d9488;
+      --light: #2563eb;
+      --heavy: #d97706;
+      --oracle: #4f46e5;
+      --bert: #7c3aed;
+      --font-fa: "Vazirmatn", "IRANSansX", Tahoma, "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 18px;
+      background: #eef2f7;
+      color: var(--ink);
+      font-family: var(--font-fa);
+      font-size: 13.5px;
+      line-height: 1.85;
+    }
+    .page {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      background: #fff;
+      padding: 46px 54px;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    }
+    .cover {
+      text-align: center;
+      border: 2px solid #e2e8f0;
+      border-top: 6px solid var(--accent);
+      padding: 64px 40px 48px;
+    }
+    .cover .eyebrow { font-size: 13px; color: var(--accent); font-weight: 700; margin-bottom: 18px; }
+    .cover h1 { font-size: 24px; line-height: 1.6; margin: 0 0 10px; }
+    .cover .en-sub { font-family: var(--font-mono); font-size: 13px; color: var(--muted); direction: ltr; margin-bottom: 28px; }
+    .cover-meta {
+      margin: 28px auto 0;
+      max-width: 640px;
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 12.5px;
+    }
+    .cover-meta td { padding: 8px 12px; border: 1px solid #e2e8f0; text-align: right; }
+    .cover-meta td:first-child { background: var(--soft); font-weight: 700; width: 34%; color: var(--muted); }
+    h2 {
+      font-size: 18px;
+      color: var(--ink);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+      margin: 28px 0 12px;
+    }
+    h3 { font-size: 14.5px; color: #1e3a8a; margin: 18px 0 8px; }
+    p { margin: 8px 0; text-align: justify; }
+    ul, ol { margin: 8px 0 12px; padding-right: 22px; }
+    li { margin-bottom: 5px; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+    table.academic {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 6px;
+      font-size: 11.8px;
+    }
+    table.academic th, table.academic td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      text-align: right;
+      vertical-align: middle;
+    }
+    table.academic th { background: #eff6ff; font-weight: 700; color: #1e293b; }
+    table.academic tr.hl { background: #f5f3ff; font-weight: 700; }
+    .num { font-family: var(--font-mono); direction: ltr; text-align: center; white-space: nowrap; }
+    .caption { font-size: 11.5px; color: var(--muted); text-align: center; margin: 4px 0 16px; }
+    .eq {
+      background: var(--soft);
+      border: 1px solid #e2e8f0;
+      border-right: 4px solid var(--accent);
+      padding: 10px 14px;
+      margin: 12px 0;
+      direction: ltr;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .eq .eq-num { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+    .abstract-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 12px 0;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .kpi {
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+      background: #fff;
+    }
+    .kpi .v { font-family: var(--font-mono); font-size: 18px; font-weight: 800; direction: ltr; }
+    .kpi .l { font-size: 11px; color: var(--muted); }
+    .chart-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 14px 0 4px;
+      text-align: center;
+    }
+    .chart-box svg { width: 100%; max-width: 720px; height: auto; }
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 12px;
+      margin: 10px 0;
+    }
+    .print-btn {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: var(--font-fa);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+    }
+    .pb { page-break-before: always; break-before: page; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; margin: 0; padding: 20px 26px; max-width: 100%; border-radius: 0; }
+      .print-btn { display: none; }
+      h2, h3 { break-after: avoid; }
+      table, .chart-box, .eq, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">چاپ / ذخیره PDF</button>
+
+  <!-- Cover -->
+  <section class="page cover">
+    <div class="eyebrow">گزارش نهایی پروژه درس پردازش زبان طبیعی (NLP)</div>
+    <h1>پیاده‌سازی، ممیزی تطبیقی و ارزیابی سامانه «بازرتبه‌بندی تطبیقی» روی مجموعه داده BEIR NFCorpus</h1>
+    <div class="en-sub">Adaptive Re-Ranking (ICTIR ’26 · arXiv:2606.25249) — Saved-First FastAPI + RTL Telemetry GUI</div>
+
+    <div class="kpi-row">
+      <div class="kpi" style="border-top-color:var(--bert)"><div class="v">105.5×</div><div class="l">کاهش تأخیر میانه BERT</div></div>
+      <div class="kpi" style="border-top-color:var(--light)"><div class="v">0.3397</div><div class="l">nDCG@10 روتر BERT</div></div>
+      <div class="kpi" style="border-top-color:var(--oracle)"><div class="v">59.4%</div><div class="l">دقت در برابر Oracle</div></div>
+      <div class="kpi" style="border-top-color:var(--bm25)"><div class="v">40/40</div><div class="l">آزمون خودکار موفق</div></div>
+    </div>
+
+    <table class="cover-meta">
+      <tr><td>مقاله مرجع</td><td>Genc, Korukluoglu &amp; Allan (2026) — <em>ICTIR ’26</em>, Melbourne (`doi:10.1145/3805713.3820436`)</td></tr>
+      <tr><td>مخزن پروژه</td><td><code>adaptive-rag-api/adaptive-rag-api</code></td></tr>
+      <tr><td>مرجع رسمی (GPLv3، بدون کپی کد)</td><td><code>adaptive-rag-api/_reference/</code></td></tr>
+      <tr><td>دیتاست و تفکیک رسمی</td><td>BEIR NFCorpus: <code>3,633</code> سند · <code>train=2,590</code> · <code>dev=324</code> · <code>test=323</code></td></tr>
+      <tr><td>سخت‌افزار و محیط</td><td><code>RTX 5050 Laptop GPU (7.93 GiB)</code> · <code>Python 3.12.9</code> · <code>PyTorch 2.11.0+cu128</code></td></tr>
+      <tr><td>منبع اعداد</td><td><code>results/nfcorpus_eval.json</code> و <code>results/nfcorpus_full/provenance.json</code></td></tr>
+    </table>
+  </section>
+
+  <!-- Abstract & Glossary -->
+  <section class="page pb">
+    <h2>چکیده و واژه‌نامه تخصصی</h2>
+    <div class="abstract-box">
+      <p>در سامانه‌های نوین بازیابی اطلاعات و RAG، اجرای همیشگی یک مدل سنگین <em>Cross-Encoder</em> برای همه‌ی پرس‌وجوها گلوگاه جدی تأخیر و مصرف GPU ایجاد می‌کند. در این پروژه چارچوب <strong>Adaptive Re-Ranking</strong> به‌صورت مستقل (بدون کپی کد GPLv3 از مخزن رسمی) پیاده‌سازی، ممیزی و روی بخش‌های رسمی مجموعه داده <strong>BEIR NFCorpus</strong> (بدون هم‌پوشانی و نشت داده) با مدل‌های عصبی واقعی ارزیابی شد. روی مجموعه آزمون نگه‌داشته‌شده (<code>n = 323</code>)، روتر <strong>BERT</strong> تأخیر میانه را از <code>654.389 ms</code> (BGE) به <code>6.200 ms</code> (<strong>۱۰۵.۵ برابر سریع‌تر</strong>) و میانگین تأخیر را از <code>496.468 ms</code> به <code>59.481 ms</code> (<strong>۸.۳ برابر سریع‌تر</strong>) کاهش می‌دهد؛ افت <code>nDCG@10</code> آن نسبت به BGE برابر <code>-0.00566</code> و از نظر آماری غیرمعنادار است (Wilcoxon <code>p = 0.47355</code>)، در حالی که نسبت به BM25 بهبود معنادار <code>+0.01570</code> ایجاد می‌کند (<code>p = 0.00039</code>).</p>
+      <p><strong>کلیدواژه‌ها:</strong> بازیابی اطلاعات، بازرتبه‌بندی تطبیقی، مسیریابی پرس‌وجو، موازنه کیفیت و تأخیر، BM25، Cross-Encoder، BEIR NFCorpus، FastAPI.</p>
+    </div>
+
+    <table class="academic">
+      <thead><tr><th>اصطلاح</th><th>معادل انگلیسی</th><th>توضیح ساده و کاربرد</th></tr></thead>
+      <tbody>
+        <tr><td><strong>بازیابی مرحله اول</strong></td><td>First-Stage (BM25)</td><td>روش سریع واژگانی بر پایه تطابق کلمات؛ شبیه کتابداری که در کمتر از <code>0.1 ms</code> پنجاه سند نامزد می‌آورد.</td></tr>
+        <tr><td><strong>بازرتبه‌بندی</strong></td><td>Re-Ranking</td><td>مرتب‌سازی مجدد همان ۵۰ سند نامزد با یک مدل عصبی دقیق‌تر تا اسناد مرتبط در رتبه‌های ۱ تا ۱۰ قرار گیرند.</td></tr>
+        <tr><td><strong>انکودر متقاطع</strong></td><td>Cross-Encoder</td><td>پردازش هم‌زمان جفت <code>(پرس‌وجو، سند)</code> با Transformer؛ دقیق‌تر از BM25 ولی بسیار کندتر.</td></tr>
+        <tr><td><strong>روتر پرس‌وجو</strong></td><td>Query Router</td><td>دسته‌بند سبک سه‌کلاسه که فقط از روی متن پرس‌وجو مسیر <code>bm25 / light / heavy</code> را برمی‌گزیند.</td></tr>
+        <tr><td><strong>اوراکل</strong></td><td>Oracle</td><td>سقف آرمانی که با دانستن قضاوت واقعی (<code>qrels</code>)، بهترین خط لوله را انتخاب می‌کند.</td></tr>
+      </tbody>
+    </table>
+    <div class="caption">جدول ۰: واژه‌نامه کلیدی و مقایسه شهودی BM25 در برابر Cross-Encoder.</div>
+
+    <h2>فصل ۱: مقدمه، انگیزه و دلایل انتخاب مقاله</h2>
+    <p>در سخت‌افزار آزمایشی ما (<code>RTX 5050 Laptop GPU</code>)، میانگین تأخیر <code>BM25</code> برابر <code>0.090 ms</code>، مدل سبک <code>MiniLM-L6-v2</code> برابر <code>40.076 ms</code> و مدل سنگین <code>BGE-reranker-v2-m3</code> (با دقت <code>fp16</code>) برابر <code>496.468 ms</code> است. انتخاب این مقاله به‌دلیل امکان اندازه‌گیری دقیق موازنه کیفیت–تأخیر، قابلیت ساخت سامانه انتهابه‌انتهای FastAPI/GUI و شفافیت علمی آن در گزارش محدودیت‌ها (دقت ۶۵٪) بود. در مقایسه، مسیریابی LLM (مانند RouteLLM) گلوگاه بازیابی را حل نمی‌کند، Early Exit نیازمند دستکاری معماری مدل است و قوانین ساده آماری BM25 همبستگی ضعیفی دارند (بیشترین همبستگی اسپیرمن <code>ρ = 0.14</code> در بخش ۴.۱.۱ مقاله).</p>
+
+    <h2>فصل ۲: مرور مقاله مرجع و فرمول‌بندی</h2>
+    <div class="eq">
+      <span>eff<sub>m</sub>(q) = ½ · nDCG@10<sub>m</sub>(q) + ½ · MRR@10<sub>m</sub>(q)</span>
+      <span class="eq-num">Eq. (1)</span>
+    </div>
+    <div class="eq">
+      <span>util<sub>m</sub>(q) = (1 − λ) · eff<sub>m</sub>(q) + λ · (1 − lat<sub>m</sub>(q) / max<sub>j</sub> lat<sub>j</sub>(q)), &nbsp; λ = 0.05</span>
+      <span class="eq-num">Eq. (2)</span>
+    </div>
+    <p>مقاله روی <strong>۳۰۶٬۵۴۴ پرس‌وجو</strong> از بخش‌های آموزشی BEIR برچسب‌گذاری کرده (توزیع: کلاس ۰ = <code>182,876</code> [۵۹.۲٪]، کلاس ۱ = <code>88,295</code> [۲۸.۸٪]، کلاس ۲ = <code>35,573</code> [۱۱.۶٪]) و روتر <code>bert-base-uncased</code> را پس از <em>down-sampling</em> با AdamW (<code>η = 3e-5</code>، ۲۰ دوره) آموزش داده که روی <code>NVIDIA L40S</code> به دقت آزمون ۶۵٪ (CI ۹۵٪: <code>[0.649, 0.660]</code>) و سربار <code>~3.6 ms</code> رسیده است.</p>
+  </section>
+
+  <!-- Chapter 3, 4, 5 -->
+  <section class="page pb">
+    <h2>فصل ۳: ممیزی تطبیقی (مقاله، <code>_reference/</code> و پیاده‌سازی فعلی)</h2>
+    <div class="note"><strong>مرز مجوز GPLv3:</strong> مخزن رسمی مقاله (<code>adaptive-rag-api/_reference/</code>) صرفاً جهت ممیزی علمی بررسی شده و <strong>هیچ کدی از آن کپی نشده است</strong>.</div>
+    <table class="academic">
+      <thead><tr><th>موضوع</th><th>مقاله</th><th><code>_reference/</code> (GPLv3)</th><th>پیاده‌سازی فعلی (<code>app/</code>)</th></tr></thead>
+      <tbody>
+        <tr><td>فرمول Utility</td><td>Eq. (2) با <code>(1−λ)</code> و <code>+λ</code></td><td><code>eff − λ·(lat/lat<sub>max</sub>)</code></td><td>مطابق Eq. (2) (<code>metrics.py:37-48</code>)</td></tr>
+        <tr><td>باگ امضا</td><td>ندارد</td><td><code>combine_score(self, m)</code> (<code>utils.py:72</code>)</td><td><code>effectiveness(ndcg, mrr)</code> مستقل</td></tr>
+        <tr><td>نرمال‌سازی تأخیر</td><td>در سطح هر پرس‌وجو</td><td>میانگین کل دیتاست</td><td>در سطح هر پرس‌وجو</td></tr>
+        <tr><td>شمول زمان BM25</td><td>بله (جدول ۳)</td><td>خیر (فقط reranker)</td><td>بله (<code>bm25 + rerank</code>)</td></tr>
+        <tr><td>پارامتر BM25 / top-k</td><td><code>k1=1.2, b=0.75 / 50</code></td><td><code>k1=1.5, b=0.75 / 100</code></td><td><code>k1=1.2, b=0.75 / 50</code></td></tr>
+        <tr><td>توکن‌سازی / ریشه‌یابی</td><td>Snowball/Porter + NLTK</td><td><code>lower().split()</code></td><td>Regex <code>\w+</code> + Snowball انگلیسی</td></tr>
+        <tr><td>رفع تساوی</td><td>ذکر نشده</td><td>ترتیب درج دیکشنری</td><td>کلاس ارزان‌تر <code>(util, −c)</code></td></tr>
+      </tbody>
+    </table>
+    <div class="caption">جدول ۱: ممیزی تطبیقی دقیق بر مبنای <code>tasks/plan.md</code>.</div>
+
+    <h2>فصل ۴: معماری سامانه، FastAPI و رابط کاربری (<code>/ui/</code>)</h2>
+    <ul>
+      <li><strong>بارگذاری نوع-محور روتر (<code>app/router.py</code>):</strong> تابع <code>load_router()</code> هر دو قالب <code>TfidfLogRegRouter</code> (<code>.joblib</code>) و <code>BertRouter</code> (پوشه HF + <code>router_meta.json</code>) را به‌صورت خودکار تشخیص می‌دهد.</li>
+      <li><strong>وضعیت شفاف <code>GET /health</code> (<code>app/main.py</code>):</strong> گزارش <code>router_loaded</code>، <code>router_type</code>، <code>router_mode</code> (<code>trained</code> در برابر <code>fallback</code>) و <code>fallback_strategy</code>.</li>
+      <li><strong>رابط کاربری ذخیره-محور (<code>app/ui_api.py</code>، <code>ui/</code>):</strong> کاملاً آفلاین با نمودارهای SVG درون‌خطی، چهار زبانه (داشبورد <code>Saved Artifact</code>، ردیاب آبشاری <code>Live Run</code>، کاوشگر برچسب‌ها و بازآزمایی کنترل‌شده با <code>confirm=true</code> که خروجی جدید را فقط در <code>results/ui_runs/</code> می‌نویسد).</li>
+      <li><strong>تست‌ها:</strong> <code>pytest -q</code> → <strong>40 passed in 0.86s</strong>. اتصال LLM خارجی (<code>OpenAICompatGenerator</code>) صرفاً با <code>MockTransport</code> تست شده است.</li>
+    </ul>
+
+    <h2>فصل ۵: طراحی آزمایش بدون نشتی داده روی BEIR NFCorpus</h2>
+    <table class="academic">
+      <thead><tr><th>بخش رسمی</th><th>تعداد کل</th><th>صفر کاندیدا</th><th><code>bm25</code></th><th><code>light</code></th><th><code>heavy</code></th></tr></thead>
+      <tbody>
+        <tr><td><code>train</code></td><td class="num">2,590</td><td class="num">116</td><td class="num">1,653 (63.8%)</td><td class="num">681 (26.3%)</td><td class="num">256 (9.9%)</td></tr>
+        <tr><td><code>dev</code></td><td class="num">324</td><td class="num">20</td><td class="num">204 (63.0%)</td><td class="num">82 (25.3%)</td><td class="num">38 (11.7%)</td></tr>
+        <tr><td><code>test</code></td><td class="num">323</td><td class="num">15</td><td class="num">199 (61.6%)</td><td class="num">91 (28.2%)</td><td class="num">33 (10.2%)</td></tr>
+      </tbody>
+    </table>
+    <div class="caption">جدول ۲: تفکیک رسمی بدون هم‌پوشانی (<code>train∩dev = train∩test = dev∩test = 0</code>). مصرف VRAM: MiniLM = <code>0.121 GiB</code>، BGE = <code>2.600 GiB</code>.</div>
+  </section>
+
+  <!-- Chapter 6 & Charts -->
+  <section class="page pb">
+    <h2>فصل ۶: نتایج تجربی، آزمون معناداری و جاروب λ</h2>
+    <table class="academic">
+      <thead><tr><th>استراتژی</th><th>nDCG@10</th><th>MRR@10</th><th>میانگین (ms)</th><th>میانه (ms)</th><th>نسبت سرعت</th><th>توزیع (B/L/H)</th><th>دقت</th></tr></thead>
+      <tbody>
+        <tr><td>BM25</td><td class="num">0.3240</td><td class="num">0.5230</td><td class="num">0.090</td><td class="num">0.051</td><td class="num">12,831×</td><td class="num">323/0/0</td><td class="num">—</td></tr>
+        <tr><td>Light (MiniLM-L6 fp16)</td><td class="num">0.3534</td><td class="num">0.5890</td><td class="num">40.076</td><td class="num">50.773</td><td class="num">12.9×</td><td class="num">0/323/0</td><td class="num">—</td></tr>
+        <tr><td>Heavy (BGE-v2-m3 fp16)</td><td class="num">0.3453</td><td class="num">0.5532</td><td class="num">496.468</td><td class="num">654.389</td><td class="num">1.0×</td><td class="num">0/0/323</td><td class="num">—</td></tr>
+        <tr><td>Oracle</td><td class="num">0.3815</td><td class="num">0.6494</td><td class="num">73.686</td><td class="num">0.180</td><td class="num">3,635×</td><td class="num">199/91/33</td><td class="num">1.0000</td></tr>
+        <tr class="hl"><td>Adaptive TF-IDF (seed 2)</td><td class="num">0.3455</td><td class="num">0.5531</td><td class="num">200.371</td><td class="num">49.511</td><td class="num">13.2×</td><td class="num">149/82/92</td><td class="num">0.4520</td></tr>
+        <tr class="hl"><td>Adaptive BERT (seed 0)</td><td class="num">0.3397</td><td class="num">0.5470</td><td class="num">59.481</td><td class="num">6.200</td><td class="num">105.5×</td><td class="num">245/56/22</td><td class="num">0.5944</td></tr>
+      </tbody>
+    </table>
+    <div class="caption">جدول ۳: مقایسه پنج استراتژی روی مجموعه آزمون رسمی NFCorpus (<code>n=323</code>، <code>λ=0.05</code>).</div>
+
+    <div class="chart-box">
+      <svg viewBox="0 0 680 215" dir="ltr" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" x2="660" y1="20" y2="20" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+        <line x1="50" x2="660" y1="80" y2="80" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+        <line x1="50" x2="660" y1="140" y2="140" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+        <line x1="50" x2="660" y1="175" y2="175" stroke="#94a3b8"/>
+        <text x="44" y="24" text-anchor="end" font-size="10" fill="#64748b">0.40</text>
+        <text x="44" y="84" text-anchor="end" font-size="10" fill="#64748b">0.25</text>
+        <text x="44" y="144" text-anchor="end" font-size="10" fill="#64748b">0.10</text>
+        <!-- nDCG@10 bars mapped 0..0.40 -> height 0..155 -->
+        <rect x="75" y="49" width="52" height="126" rx="4" fill="#0d9488"/>
+        <text x="101" y="43" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">0.3240</text>
+        <text x="101" y="192" text-anchor="middle" font-size="11" fill="#0f172a">BM25</text>
+
+        <rect x="175" y="38" width="52" height="137" rx="4" fill="#2563eb"/>
+        <text x="201" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">0.3534</text>
+        <text x="201" y="192" text-anchor="middle" font-size="11" fill="#0f172a">Light</text>
+
+        <rect x="275" y="41" width="52" height="134" rx="4" fill="#d97706"/>
+        <text x="301" y="35" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">0.3453</text>
+        <text x="301" y="192" text-anchor="middle" font-size="11" fill="#0f172a">Heavy</text>
+
+        <rect x="375" y="27" width="52" height="148" rx="4" fill="#4f46e5"/>
+        <text x="401" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">0.3815</text>
+        <text x="401" y="192" text-anchor="middle" font-size="11" fill="#0f172a">Oracle</text>
+
+        <rect x="475" y="41" width="52" height="134" rx="4" fill="#0ea5e9"/>
+        <text x="501" y="35" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">0.3455</text>
+        <text x="501" y="192" text-anchor="middle" font-size="11" fill="#0f172a">TF-IDF</text>
+
+        <rect x="575" y="43" width="52" height="132" rx="4" fill="#7c3aed"/>
+        <text x="601" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">0.3397</text>
+        <text x="601" y="192" text-anchor="middle" font-size="11" fill="#0f172a">BERT</text>
+        <text x="355" y="210" text-anchor="middle" font-size="10" fill="#64748b">nDCG@10 on held-out NFCorpus test split (n = 323)</text>
+      </svg>
+    </div>
+    <div class="caption">شکل ۱: مقایسه بصری <code>nDCG@10</code> شش استراتژی ارزیابی‌شده.</div>
+
+    <h3>آزمون‌های معناداری جفت‌شده (۱۰٬۰۰۰ Bootstrap و Wilcoxon)</h3>
+    <table class="academic">
+      <thead><tr><th>مقایسه</th><th>Δ میانگین</th><th>بازه اطمینان ۹۵٪</th><th>Boot p</th><th>Wilcoxon p</th></tr></thead>
+      <tbody>
+        <tr><td>BERT vs. BM25</td><td class="num">+0.01570</td><td class="num">[+0.00769, +0.02424]</td><td class="num">0.0000</td><td class="num">0.00039</td></tr>
+        <tr><td>BERT vs. Light</td><td class="num">-0.01374</td><td class="num">[-0.02344, -0.00450]</td><td class="num">0.0022</td><td class="num">0.00719</td></tr>
+        <tr><td>BERT vs. Heavy (BGE)</td><td class="num">-0.00566</td><td class="num">[-0.01674, +0.00524]</td><td class="num">0.3022</td><td class="num">0.47355</td></tr>
+        <tr><td>TF-IDF vs. BM25</td><td class="num">+0.02150</td><td class="num">[+0.01052, +0.03289]</td><td class="num">0.0000</td><td class="num">0.00093</td></tr>
+        <tr><td>TF-IDF vs. Heavy (BGE)</td><td class="num">+0.00014</td><td class="num">[-0.00983, +0.01124]</td><td class="num">0.9950</td><td class="num">0.87631</td></tr>
+      </tbody>
+    </table>
+    <div class="caption">جدول ۴: نتایج آزمون معناداری روی <code>nDCG@10</code>. پایداری چندبذر: TF-IDF = <code>0.3476 ± 0.0022</code> (۵ بذر)، BERT = <code>0.3433 ± 0.0032</code> (۳ بذر).</div>
+
+    <h3>جاروب λ (TF-IDF seed 0)</h3>
+    <table class="academic">
+      <thead><tr><th>λ</th><th>توزیع آموزش (B/L/H)</th><th>Oracle nDCG</th><th>Adaptive nDCG</th><th>میانه تأخیر (ms)</th><th>دقت</th></tr></thead>
+      <tbody>
+        <tr><td class="num">0.00</td><td class="num">1539 / 578 / 473</td><td class="num">0.3841</td><td class="num">0.3504</td><td class="num">49.741</td><td class="num">43.65%</td></tr>
+        <tr><td class="num">0.05</td><td class="num">1653 / 681 / 256</td><td class="num">0.3815</td><td class="num">0.3486</td><td class="num">24.592</td><td class="num">46.75%</td></tr>
+        <tr><td class="num">0.20</td><td class="num">1823 / 655 / 112</td><td class="num">0.3734</td><td class="num">0.3463</td><td class="num">0.438</td><td class="num">56.97%</td></tr>
+      </tbody>
+    </table>
+    <div class="caption">جدول ۵: اثر تغییر وزن هزینه تأخیر بر توزیع کلاس‌ها و موازنه کیفیت–سرعت.</div>
+  </section>
+
+  <!-- Chapters 7, 8, References -->
+  <section class="page pb">
+    <h2>فصل ۷: تحلیل خطا و عیب‌یابی</h2>
+    <ul>
+      <li><strong>صفر کاندیدا (<code>PLAIN-1098</code>: <code>eggnog</code>):</strong> تنها توکن این پرس‌وجو در شاخص واژگانی BM25 وجود ندارد در حالی که ۵ سند مرتبط آن درباره سم‌شناسی جوز هندی و ترخون است. کل دیتاست دارای <code>151/3,237</code> پرس‌وجوی مشابه است که به‌درستی مرحله بازرتبه‌بندی را رد می‌کنند.</li>
+      <li><strong>قطع شدن در طول ۵۱۲ توکن:</strong> اسکریپت <code>scripts/diagnose_feasibility.py</code> نشان داد <strong>۸۸ جفت از ۶۱۴ جفت (۱۴.۳٪)</strong> در نمونه ۲۰تایی امکان‌سنجی از سقف ۵۱۲ توکن عبور کرده و بریده می‌شوند.</li>
+      <li><strong>رفتار BGE روی نمونه ۲۰تایی:</strong> جهت امتیازها تأیید شد (<code>descending = 0.2664</code> در برابر <code>ascending = 0.1355</code>). افت موقت ناشی از برش توکن و واریانس نمونه کوچک (افت شدید روی ۴ پرس‌وجو) بود؛ در کل <code>test</code> (<code>n=323</code>)، BGE بالاتر از BM25 است.</li>
+    </ul>
+
+    <h2>فصل ۸: بازتولیدپذیری، محدودیت‌ها و کارهای آینده</h2>
+    <pre>.\.venv\Scripts\python.exe scripts\run_nfcorpus_full.py --batch-size 16 --max-length 512 --fp16 --offline
+.\.venv\Scripts\python.exe scripts\train_and_eval.py --with-bert --bert-epochs 6 --bert-seeds 0,1,2 --offline
+.\.venv\Scripts\python.exe -m pytest -q
+.\run_ui.bat 8001</pre>
+    <ul>
+      <li><strong>محدودیت‌ها:</strong> شکاف مقیاس (<code>2,590</code> پرس‌وجوی آموزشی / <code>768</code> نمونه متوازن‌شده BERT در برابر <code>306,544</code> در مقاله)، تک‌دامنه‌ای بودن NFCorpus، نویز زمان‌بندی دیواری، برتری Light بر Heavy در NFCorpus، و آزمایش شدن LLM خارجی صرفاً با <code>MockTransport</code>.</li>
+      <li><strong>کارهای آینده:</strong> گسترش به چند دیتاست BEIR (<code>SciFact</code>، <code>FiQA</code>، <code>ArguAna</code>)، بازیابی ترکیبی BM25 + dense برای پرس‌وجوهای بدون کاندیدا، فعال‌سازی <code>MIN_CONFIDENCE</code> و بازرتبه‌بندهای با پنجره طولانی‌تر از ۵۱۲ توکن.</li>
+    </ul>
+
+    <h2>مراجع و چک‌لیست دفاع</h2>
+    <ol>
+      <li>Genc, A. C., Korukluoglu, E. K., &amp; Allan, J. (2026). <em>Adaptive Re-Ranking</em>. ICTIR ’26 (<code>arXiv:2606.25249</code>).</li>
+      <li>Thakur, N., et al. (2021). <em>BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of IR Models</em>. <code>arXiv:2104.08663</code>.</li>
+      <li>Robertson, S. E., &amp; Walker, S. (1994). <em>Some simple effective approximations to the 2-poisson model</em>. SIGIR ’94.</li>
+      <li>Chen, J., et al. (2024). <em>M3-Embedding / BGE-reranker-v2-m3</em>. <code>arXiv:2402.03216</code>.</li>
+      <li>Wang, W., et al. (2020). <em>MiniLM: Deep Self-Attention Distillation</em>. NeurIPS 2020.</li>
+    </ol>
+    <div class="abstract-box" style="margin-top:16px">
+      <strong>فایل‌های کلیدی خروجی:</strong>
+      <code>results/nfcorpus_full/labels_{train,dev,test}.csv</code> · <code>provenance.json</code> · <code>results/nfcorpus_eval.json</code> ·
+      <code>models/tfidf_router.joblib</code> · <code>models/bert_router/</code> · <code>app/ui_api.py</code> · <code>ui/</code> · <code>run_ui.bat</code> · <code>REPORT_THESIS_FA.md</code>.
+    </div>
+  </section>
+</body>
+</html>

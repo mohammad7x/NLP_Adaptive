@@ -1,0 +1,5 @@
+-r requirements.txt
+# Neural rerankers from the paper (RERANKER_BACKEND=cross-encoder) and the optional BERT router.
+sentence-transformers>=3.0
+torch>=2.0
+transformers>=4.38
